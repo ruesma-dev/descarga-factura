@@ -1,0 +1,30 @@
+# config/settings.yaml
+# -----------------------------------------------------------------------------
+# Parametrización del microservicio.
+# - Las CREDENCIALES viven en `.env` (SIGRID_API_*).
+# - Los datos de CADA EJECUCIÓN (qué facturas buscar, código de obra) viven en
+#   el YAML de entrada (ver input/facturas_obra_0707.yaml).
+# Aquí sólo van parámetros estables del microservicio.
+# -----------------------------------------------------------------------------
+
+sigrid:
+  timeout_seconds: 30            # se sobrescribe con SIGRID_API_TIMEOUT_S si está en .env
+  max_rows_facturas: 50          # techo de filas en sql/read al buscar facturas
+  max_rows_documentos: 200       # techo en queries de gra (rcg → ruesma → ruesma_rep)
+  http_retries: 1                # reintentos de transporte (httpx HTTPTransport)
+  schema: "dbo"                  # schema usado para /api/documents/read
+  empresa: 1                     # con.emp -> filtra a empresa principal (cambiar si procede)
+
+filtro:
+  caracteres_a_eliminar: 6       # nº de caracteres iniciales a recortar del nº factura
+  zero_pad_obra_a_4: true        # si la obra llega con 3 dígitos ('707') la pasamos a '0707'
+
+descarga:
+  solo_pdf: true                 # si true, descarta documentos cuyo nombre no termine en .pdf
+  ignorar_blob_vacio: true       # si true, ignora gra con DATALENGTH(ima) = 0
+
+salida:
+  carpeta_pdfs: "./output/pdfs"
+  ruta_informe: "./output/informe.xlsx"
+  # Si true, agrupa los binarios en obra/CIF/num_factura/. Si false, todo plano.
+  jerarquia_carpetas: true

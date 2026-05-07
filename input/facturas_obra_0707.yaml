@@ -1,0 +1,241 @@
+# input/facturas_obra_0707.yaml
+# -----------------------------------------------------------------------------
+# Archivo de entrada del microservicio.
+# Lista de facturas a localizar en Sigrid y descargar.
+#
+# Estructura mínima:
+#   - codigo_obra (opcional a nivel global): código de obra por defecto.
+#     Si una factura concreta lleva su propio `codigo_obra`, ése prevalece.
+#     Se admite "707" o "0707"; si llega con 3 dígitos se hace zero-pad a 4
+#     (controlado por filtro.zero_pad_obra_a_4 en settings.yaml).
+#   - facturas: lista. Cada elemento exige `cif` y `num_factura`. El resto
+#     de campos son opcionales y solo se usan para enriquecer el informe.
+#
+# Reglas:
+#   * `cif` se normaliza a mayúsculas y sin espacios al consultar.
+#   * `num_factura` se compara contra `referencia_proveedor` (dcf.entref)
+#     en Sigrid, con tolerancia (igualdad o sufijo).
+#
+# Proyecto: 88 VIVIENDAS EN EL ESCORIAL — C/ Javier Vicente Montero, 8
+# Periodo certificado (consolidado): 01/10/2025 – 31/03/2026
+# Fuente: 7 certificaciones "MODELO I" firmadas en Madrid a 31/03/2026
+#
+# Nota: en los Excel de origen los CIF de APLICACIONES TRIÁNGULO y
+# ARMADURAS DE ACERO FERRALIA aparecían cruzados. Aquí ya están corregidos:
+#   - APLICACIONES TRIÁNGULO, S.L.        → B83888677
+#   - ARMADURAS DE ACERO FERRALIA, S.L.   → B02192391
+# -----------------------------------------------------------------------------
+
+codigo_obra: "0707"
+
+facturas:
+  # -------------------------------------------------------------------------
+  # APLICACIONES TRIÁNGULO, S.L.
+  # -------------------------------------------------------------------------
+  - cif: "B83888677"
+    num_factura: "009/26"
+    fecha_emision: 2026-01-23
+    base_imponible: 2133.26
+
+  - cif: "B83888677"
+    num_factura: "026/26"
+    fecha_emision: 2026-02-23
+    base_imponible: 2588.96
+
+  - cif: "B83888677"
+    num_factura: "060/26"
+    fecha_emision: 2026-03-30
+    base_imponible: 5174.84
+
+  # -------------------------------------------------------------------------
+  # ARMADURAS DE ACERO FERRALIA, S.L.
+  # -------------------------------------------------------------------------
+  - cif: "B02192391"
+    num_factura: "25M/700"
+    fecha_emision: 2025-12-31
+    base_imponible: 24374.921
+
+  - cif: "B02192391"
+    num_factura: "26M/36"
+    fecha_emision: 2026-01-31
+    base_imponible: 27921.47
+
+  - cif: "B02192391"
+    num_factura: "26M/93"
+    fecha_emision: 2026-02-28
+    base_imponible: 39164.94
+
+  - cif: "B02192391"
+    num_factura: "26M/166"
+    fecha_emision: 2026-03-31
+    base_imponible: 33391.33
+
+  # -------------------------------------------------------------------------
+  # COMUNIDAD DE ENCOFRADORES DE MADRID, S.L.
+  # -------------------------------------------------------------------------
+  - cif: "B86182094"
+    num_factura: "CEM-2026-0004"
+    fecha_emision: 2026-01-12
+    base_imponible: 567.00
+
+  - cif: "B86182094"
+    num_factura: "CEM-2026-0030"
+    fecha_emision: 2026-01-31
+    base_imponible: 3221.56
+
+  - cif: "B86182094"
+    num_factura: "CEM-2026-0034"
+    fecha_emision: 2026-02-24
+    base_imponible: 30300.31
+
+  - cif: "B86182094"
+    num_factura: "CEM-2026-0057"
+    fecha_emision: 2026-03-23
+    base_imponible: 23857.58
+
+  # -------------------------------------------------------------------------
+  # MATERIALES CERÁMICOS TORRES, S.L.
+  # -------------------------------------------------------------------------
+  - cif: "B75430579"
+    num_factura: "2025/42/006835"
+    fecha_emision: 2025-10-15
+    base_imponible: 1058.74
+
+  - cif: "B75430579"
+    num_factura: "2026/42/000398"
+    fecha_emision: 2026-01-31
+    base_imponible: 871.26
+
+  - cif: "B75430579"
+    num_factura: "2026/42/001633"
+    fecha_emision: 2026-03-15
+    base_imponible: 1056.67
+
+  - cif: "B75430579"
+    num_factura: "2026/42/001961"
+    fecha_emision: 2026-03-31
+    base_imponible: 1729.60
+
+  # -------------------------------------------------------------------------
+  # PAVIMENTACIONES VOLADURAS Y EXCAVACIONES, S.L.
+  # -------------------------------------------------------------------------
+  - cif: "B81975948"
+    num_factura: "112/2025"
+    fecha_emision: 2025-10-31
+    base_imponible: 80366.87
+
+  - cif: "B81975948"
+    num_factura: "119/2025"
+    fecha_emision: 2025-11-26
+    base_imponible: 58606.17
+
+  - cif: "B81975948"
+    num_factura: "131/2025"
+    fecha_emision: 2025-12-22
+    base_imponible: 51160.44
+
+  - cif: "B81975948"
+    num_factura: "005/2026"
+    fecha_emision: 2026-01-29
+    base_imponible: 29387.28
+
+  - cif: "B81975948"
+    num_factura: "014/2026"
+    fecha_emision: 2026-02-25
+    base_imponible: 28708.73
+
+  - cif: "B81975948"
+    num_factura: "030/2026"
+    fecha_emision: 2026-03-26
+    base_imponible: 25797.75
+
+  # -------------------------------------------------------------------------
+  # TRAIBER BETON, S.L.
+  # -------------------------------------------------------------------------
+  - cif: "B86361524"
+    num_factura: "2025-586"
+    fecha_emision: 2025-10-20
+    base_imponible: 1218.00
+
+  - cif: "B86361524"
+    num_factura: "2025-748"
+    fecha_emision: 2025-12-20
+    base_imponible: 6972.20
+
+  - cif: "B86361524"
+    num_factura: "2025-768"
+    fecha_emision: 2025-12-31
+    base_imponible: 2614.40
+
+  - cif: "B86361524"
+    num_factura: "2026-031"
+    fecha_emision: 2026-01-20
+    base_imponible: 4407.20
+
+  - cif: "B86361524"
+    num_factura: "2026-049"
+    fecha_emision: 2026-01-31
+    base_imponible: 11781.00
+
+  - cif: "B86361524"
+    num_factura: "2026-070"
+    fecha_emision: 2026-02-10
+    base_imponible: 15641.60
+
+  - cif: "B86361524"
+    num_factura: "2026-095"
+    fecha_emision: 2026-02-20
+    base_imponible: 14851.60
+
+  - cif: "B86361524"
+    num_factura: "2026-125"
+    fecha_emision: 2026-02-28
+    base_imponible: 13440.60
+
+  - cif: "B86361524"
+    num_factura: "2026-144"
+    fecha_emision: 2026-03-11
+    base_imponible: 24200.70
+
+  - cif: "B86361524"
+    num_factura: "2026-165"
+    fecha_emision: 2026-03-20
+    base_imponible: 21597.40
+
+  - cif: "B86361524"
+    num_factura: "2026-197"
+    fecha_emision: 2026-03-31
+    base_imponible: 20321.80
+
+  # -------------------------------------------------------------------------
+  # ZANELA FERREIRA, S.L.
+  # -------------------------------------------------------------------------
+  - cif: "B88255393"
+    num_factura: "1121"
+    fecha_emision: 2025-10-24
+    base_imponible: 946.00
+
+  - cif: "B88255393"
+    num_factura: "1142"
+    fecha_emision: 2025-11-25
+    base_imponible: 2755.00
+
+  - cif: "B88255393"
+    num_factura: "1162"
+    fecha_emision: 2025-12-22
+    base_imponible: 4600.00
+
+  - cif: "B88255393"
+    num_factura: "1195"
+    fecha_emision: 2026-01-26
+    base_imponible: 4346.00
+
+  - cif: "B88255393"
+    num_factura: "1214"
+    fecha_emision: 2026-02-23
+    base_imponible: 15440.00
+
+  - cif: "B88255393"
+    num_factura: "1247"
+    fecha_emision: 2026-03-24
+    base_imponible: 19260.00
